@@ -1,0 +1,137 @@
+
+#include <stdio.h>
+#include <stdlib.h>
+
+#define MAX 50
+
+struct Vehicle {
+    int vehicleNumber;
+    char vehicleType[20];
+};
+
+struct Vehicle queue[MAX];
+
+int front = -1;
+int rear = -1;
+
+// Add vehicle to traffic queue
+void addVehicle() {
+    if (rear == MAX - 1) {
+        printf("\nTraffic Queue is FULL!\n");
+        return;
+    }
+
+    struct Vehicle v;
+
+    printf("\nEnter Vehicle Number: ");
+    scanf("%d", &v.vehicleNumber);
+
+    printf("Enter Vehicle Type (Car/Bike/Bus): ");
+    scanf("%19s", v.vehicleType);
+
+    if (front == -1)
+        front = 0;
+
+    rear++;
+    queue[rear] = v;
+
+    printf("\nVehicle added to traffic queue!\n");
+}
+
+// Allow vehicle to pass
+void allowVehicle() {
+    if (front == -1 || front > rear) {
+        printf("\nNo vehicles waiting!\n");
+        return;
+    }
+
+    printf("\nVehicle %d (%s) passed the signal.\n",
+           queue[front].vehicleNumber,
+           queue[front].vehicleType);
+
+    front++;
+
+    if (front > rear) {
+        front = -1;
+        rear = -1;
+    }
+}
+
+// Display waiting vehicles
+void displayQueue() {
+    if (front == -1) {
+        printf("\nTraffic queue is empty!\n");
+        return;
+    }
+
+    printf("\n----- TRAFFIC QUEUE -----\n");
+
+    for (int i = front; i <= rear; i++) {
+        printf("Vehicle Number: %d | Type: %s\n",
+               queue[i].vehicleNumber,
+               queue[i].vehicleType);
+    }
+}
+
+// Display traffic signal
+void trafficSignal() {
+    int signal;
+
+    printf("\n1. RED Signal\n");
+    printf("2. GREEN Signal\n");
+    printf("Enter Signal: ");
+    scanf("%d", &signal);
+
+    if (signal == 1) {
+        printf("\nRED SIGNAL - Vehicles must WAIT!\n");
+    }
+    else if (signal == 2) {
+        printf("\nGREEN SIGNAL - Vehicles can PASS!\n");
+        allowVehicle();
+    }
+    else {
+        printf("\nInvalid signal choice!\n");
+    }
+}
+
+// Main function
+int main() {
+    int choice;
+
+    while (1) {
+        printf("\n================================\n");
+        printf(" SMART TRAFFIC QUEUE SIMULATOR\n");
+        printf("================================\n");
+
+        printf("1. Add Vehicle\n");
+        printf("2. Traffic Signal Control\n");
+        printf("3. Display Waiting Vehicles\n");
+        printf("4. Exit\n");
+
+        printf("\nEnter Your Choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1:
+                addVehicle();
+                break;
+
+            case 2:
+                trafficSignal();
+                break;
+
+            case 3:
+                displayQueue();
+                break;
+
+            case 4:
+                printf("\nTraffic Simulator Closed!\n");
+                exit(0);
+
+            default:
+                printf("\nInvalid Choice! Try Again.\n");
+        }
+    }
+
+    return 0;
+}
